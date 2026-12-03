@@ -38,7 +38,7 @@ def main():
             reader = csv.DictReader(handle)
             required = {"timestamp", "requests_per_second"}
             if reader.fieldnames is None or not required.issubset(reader.fieldnames):
-                raise ValueError("CSV must include timestamp and requests_per_second columns")
+                raise SystemExit("CSV must include timestamp and requests_per_second columns")
             rows = list(reader)
     except OSError as error:
         raise SystemExit(f"Cannot read {args.csv_file}: {error}") from error
